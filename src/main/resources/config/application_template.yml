@@ -1,0 +1,70 @@
+server:
+  port: 3001
+  address: localhost # ✅ server.host → 改成 server.address
+  servlet:
+    context-path: / # ✅ contextPath → 改成 servlet.context-path
+
+app:
+  config:
+    webUI: ${APP_FRONTEND_URL}
+    enableReceiverWhiteList: ${APP_CONFIG_ENABLE_WHITELIST}
+  controls:
+    superusers: ${APP_SUPERUSER}
+  env: ${APP_ENV}
+  features: []
+  name: ${APP_NAME}
+  prefix: ""
+  swagger:
+    path: ${APP_PATH}
+
+datasource:
+  proto: ${DATASOURFCE_MONGO_PROTO}
+  host: ${DATASOURFCE_MONGO_HOST}
+  user: ${DATASOURFCE_USER}
+  password: ${DATASOURFCE_PASSWORD}
+  database: ${DATASOURFCE_DATABASE}
+
+messaging:
+  channels:
+    email:
+      host: ${MESSAGE_SMTP_HOST}
+      port: ${MESSAGE_PORT}
+      secure: ${MESSAGE_SECURE}
+      user: ${MESSAGE_EMAIL}
+      secret: ${MESSAGE_SECRET}
+      selfCert: ${MESSAGE_SELFCERT}
+      from:
+        - name: ${MESSAGE_FROM_NAME}
+          source:
+            email: ${MESSAGE_EMAIL}
+
+supabase:
+  url: ${SUPABASE_URL}
+  key: ${SUPABASE_PUBLIC_KEY}
+  service_role_key: ${SUPABASE_SERVICE_KEY}
+  jwt_secret: ${SUPABASE_JWT}
+
+rate:
+  url: ${RATE_URL}
+  secured: ${RATE_SECURED}
+  app_id: ${RATE_APP_ID}
+
+stripe:
+  secret: ${STRIPE_SECRET}
+  charge:
+    enable: ${STRIPE_CHARGE}
+    handling-rate: ${STRIPE_RATE}
+    free-currency: ${STRIPE_CURRENCY}
+    free: ${STRIPE_FREE}
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: ${OPENAI_MODEL}
+      temperature: ${OPENAI_TEMPERATURE}
+  # if Claude
+  anthropic:
+    chat-model:
+      api-key: ${ANTHROPIC_API_KEY}
+      model-name: ${ANTHROPIC_MODEL}
